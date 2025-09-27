@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Family Website</title>
+  <style>
+
+    * 
+    {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body 
+    {
+      background: linear-gradient(-45deg, #1f1c2c, #928dab, #ff6f61, #42a5f5);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    @keyframes gradientBG 
+    {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    header 
+    {
+      text-align: center;
+      padding: 40px 20px;
+      background: rgba(0, 0, 0, 0.5);
+      border-bottom: 3px solid #ffeb3b;
+      animation: fadeDown 1.5s ease;
+    }
+
+    header h1 
+    {
+      font-size: 3rem;
+      letter-spacing: 2px;
+      color: #ffeb3b;
+      text-shadow: 0 0 15px rgba(255, 235, 59, 0.8);
+    }
+
+    header p 
+    {
+      margin-top: 10px;
+      font-size: 1.2rem;
+      color: #eee;
+    }
+
+    .family-photo 
+    {
+      text-align: center;
+      margin: 40px 0;
+      animation: zoomIn 1.5s ease;
+      position: relative;
+    }
+
+    .family-photo img 
+    {
+      width: 60%;
+      max-width: 600px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.5), 0 0 40px rgba(255, 235, 59, 0.7);
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+    }
+
+    .family-photo img:hover 
+    {
+      transform: scale(1.07) rotate(-1deg);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.7), 0 0 80px rgba(255, 235, 59, 1);
+    }
+
+    .name-tags 
+    {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 15px;
+      flex-wrap: wrap;
+      animation: fadeUp 2s ease;
+    }
+
+    .name-tags span 
+    {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-size: 1.1rem;
+      backdrop-filter: blur(6px);
+      transition: 0.3s;
+      box-shadow: 0 0 10px rgba(255,255,255,0.3);
+    }
+
+    .name-tags span:hover
+    {
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(1.1);
+      box-shadow: 0 0 20px rgba(255, 235, 59, 0.8);
+    }
+
+    .members 
+    {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      padding: 40px;
+    }
+
+    .card
+    {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: fadeUp 1.5s ease;
+      border: 1px solid transparent;
+    }
+
+    .card:hover 
+    {
+      transform: translateY(-12px) scale(1.05);
+      background: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.6), 0 0 30px rgba(255, 235, 59, 0.9);
+      border: 1px solid #ffeb3b;
+    }
+
+    .card img 
+    {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      transition: transform 0.3s ease;
+    }
+
+    .card img:hover 
+    {
+      transform: scale(1.08);
+    }
+
+    .card h2 
+    {
+      margin-bottom: 10px;
+      font-size: 1.5rem;
+      color: #ffeb3b;
+      text-shadow: 0 0 8px rgba(255, 235, 59, 0.8);
+    }
+
+    .card p 
+    {
+      font-size: 1rem;
+      color: #f0f0f0;
+      line-height: 1.5;
+    }
+
+    .music-btn 
+    {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #ffeb3b;
+      color: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(255, 235, 59, 0.8), 0 0 40px rgba(255, 235, 59, 0.6);
+      animation: pulse 2s infinite;
+      z-index: 1000;
+    }
+
+    .music-btn:hover 
+    {
+      transform: scale(1.1);
+      background: #fff176;
+    }
+
+    @keyframes pulse 
+    {
+      0% { box-shadow: 0 0 10px rgba(255, 235, 59, 0.6); }
+      50% { box-shadow: 0 0 40px rgba(255, 235, 59, 1); }
+      100% { box-shadow: 0 0 10px rgba(255, 235, 59, 0.6); }
+    }
+
+    footer 
+    {
+      text-align: center;
+      padding: 20px;
+      background: rgba(0,0,0,0.6);
+      margin-top: 30px;
+      font-size: 0.9rem;
+    }
+
+    @keyframes fadeDown 
+    {
+      from {opacity: 0; transform: translateY(-50px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes fadeUp 
+    {
+      from {opacity: 0; transform: translateY(50px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes zoomIn 
+    {
+      from {opacity: 0; transform: scale(0.8);}
+      to {opacity: 1; transform: scale(1);}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Welcome to My Patra Family 👨‍👩‍👧‍👦</h1>
+    <p>Where Love, Happiness, and Togetherness Reside 💖</p>
+  </header>
+
+  <section class="family-photo">
+    <img src="mom_and_dad-removebg-preview.png" alt="Family Photo">
+    <div class="name-tags">
+      <span>👨 Father - Sumanta</span>
+      <span>👩 Mother - Gita</span>
+      <span>👦 Brother - Gutu</span>
+      <span>👧 Sister - Jhia</span>
+      <span>🙋 Me - Tanmaya</span>
+    </div>
+  </section>
+
+  <section class="members">
+    <div class="card">
+      <img src="babababab.jpg" alt="Father">
+      <h2>👨 Father</h2>
+      <p><ul><b>*SUMANTA KUMAR PATRA* </ul></b> <br>
+      
+        Our father is the guiding light 🌟 of our family.  
+      A man of wisdom, hard work, and endless strength 💪.  
+      He always motivates us to stay positive and achieve our dreams ✨.</p>
+    </div>
+
+    <div class="card">
+      <img src="mom.jpg" alt="Mother">
+      <h2>👩 Mother</h2>
+      <p><ul><b>GITANJALI PATRA</b></ul><br>
+        She is the heart ❤️ of the family.  
+      Always caring, loving, and the one who keeps us united.  
+      Her food 🍲 and affection make our house a real home 🏡.</p>
+    </div>
+
+    <div class="card">
+      <img src="gutuuu.jpg" alt="Brother">
+      <h2>👦 Younger Brother</h2>
+      <p><ul><b>GOURAV KUMAR PATRA </b></ul> <br>
+        Full of energy ⚡, fun-loving 😄, and a great friend.  
+      He brings laughter 😂 into the family and supports everyone in his own playful way.</p>
+    </div>
+
+    <div class="card">
+      <img src="jhiiia.jpg" alt="Sister">
+      <h2>👧 Younger Sister</h2>
+      <p><ul><b>CHETANA PATRA</b></ul> <br>
+        Sweet, kind, and always spreading joy 🌸.  
+      She is the little star ⭐ of our family, always curious and full of dreams 🌈.</p>
+    </div>
+  </section>
+
+  <audio id="bg-music" loop>
+    <source src="fun-and-happy-318796.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="music-btn" onclick="toggleMusic()">🎵</div>
+
+  <footer>
+    © 2025 My Family | Designed with ❤️ and Care by Tanmaya
+  </footer>
+
+  <script>
+    const music = document.getElementById("bg-music");
+    let isPlaying = false;
+
+    function toggleMusic()
+    {
+      if (isPlaying) 
+      {
+        music.pause();
+        isPlaying = false;
+      } 
+      
+      else 
+      {
+        music.play();
+        isPlaying = true;
+      }
+    }
+  </script>
+</body>
+</html>
